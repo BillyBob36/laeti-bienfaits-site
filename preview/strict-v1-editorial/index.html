@@ -1589,7 +1589,7 @@ function lbRdvWidget(){
   function stepSlot(){ if(!S.viewMonth) S.viewMonth=curMonth(); renderSlot(); }
   function renderSlot(){
     var head='<p class="rdv-step">Étape 1 sur 2</p><h3 class="rdv-h">Choisissez un créneau</h3>';
-    var note='<p class="rdv-contactnote">Ces créneaux ne vous conviennent pas ? <a href="tel:+33673962183">Contactez-moi</a>, on s\'arrange.</p>';
+    var note='<p class="rdv-contactnote">Si ces horaires ne vous conviennent pas, des créneaux peuvent être ouverts sur demande entre midi et après 17h. <a href="tel:+33673962183">Contactez-moi</a>, on s\'arrange.</p>';
     body.innerHTML=head+navHtml()+'<p class="rdv-load">Recherche des disponibilités…</p>'; wireNav();
     S.map={}; S.loadedThrough=S.viewMonth; S.loading=false;
     fetchMonth(S.viewMonth).then(function(){
