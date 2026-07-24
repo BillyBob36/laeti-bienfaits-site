@@ -1535,7 +1535,7 @@ function lbRdvWidget(){
   function slotsBlock(ds, slots){
     var am=slots.filter(function(t){return parseInt(t,10)<12;}), pm=slots.filter(function(t){return parseInt(t,10)>=12;}), h='';
     [['am','Matin',am],['pm','Après-midi',pm]].forEach(function(sg){
-      if(!sg[2].length){ h+='<div class="rdv-seg rdv-seg-off">Indisponible</div>'; return; }
+      if(!sg[2].length){ h+='<div class="rdv-seg rdv-seg-off">Complet</div>'; return; }
       h+='<button class="rdv-seg" type="button" data-seg="'+sg[0]+'">'+sg[1]+'</button><div class="rdv-seg-body" data-segbody="'+sg[0]+'">';
       sg[2].forEach(function(t){ h+='<button class="rdv-cell" type="button" data-d="'+ds+'" data-t="'+t+'">'+t+'</button>'; });
       h+='</div>';
