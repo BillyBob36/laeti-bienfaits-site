@@ -78,6 +78,55 @@ html{scroll-padding-top:0px;}
 #lbe-annonce .lb-mq{display:inline-block;padding-left:100%;animation:lb-marquee linear infinite;will-change:transform;}
 @keyframes lb-marquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 @media(prefers-reduced-motion:reduce){#lbe-annonce .lb-mq{animation:none;padding-left:0;}}
+/* Fenêtre d'annonce à l'ouverture du site (cartes cadeaux) */
+.lb-cad{position:fixed;inset:0;z-index:1150;display:flex;align-items:center;justify-content:center;padding:24px;}
+.lb-cad[hidden]{display:none;}
+.lb-cad-back{position:absolute;inset:0;background:rgba(32,42,28,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .3s ease;}
+.lb-cad-box{position:relative;width:min(880px,100%);max-height:calc(100dvh - 48px);display:grid;grid-template-columns:1.05fr 1fr;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 30px 80px -20px rgba(20,28,18,.55);opacity:0;transform:translateY(14px) scale(.97);transition:opacity .32s cubic-bezier(.22,.61,.36,1),transform .32s cubic-bezier(.22,.61,.36,1);}
+.lb-cad.in .lb-cad-back{opacity:1;}
+.lb-cad.in .lb-cad-box{opacity:1;transform:none;}
+.lb-cad.out .lb-cad-back{opacity:0;transition-duration:.2s;}
+.lb-cad.out .lb-cad-box{opacity:0;transform:translateY(8px) scale(.98);transition-duration:.2s;}
+.lb-cad-media{position:relative;min-height:420px;background:#5a2a20;overflow:hidden;}
+.lb-cad-media video,.lb-cad-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.lb-cad-media [hidden]{display:none;}
+.lb-cad-box.no-media{grid-template-columns:1fr;width:min(540px,100%);}
+.lb-cad-box.no-media .lb-cad-media{display:none;}
+.lb-cad-round{position:absolute;width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;display:grid;place-items:center;background:rgba(255,255,255,.94);color:#2b3a26;box-shadow:0 4px 14px rgba(0,0,0,.28);transition:transform .18s cubic-bezier(.22,.61,.36,1);padding:0;z-index:2;}
+.lb-cad-round:hover{transform:scale(1.06);}
+.lb-cad-round:active{transform:scale(.95);}
+.lb-cad-sound{right:12px;bottom:12px;}
+.lb-cad-sound .ic-on,.lb-cad-sound.on .ic-off{display:none;}
+.lb-cad-sound.on .ic-on{display:block;}
+.lb-cad-close{right:12px;top:12px;}
+.lb-cad-text{padding:46px 44px 36px;display:flex;flex-direction:column;justify-content:center;overflow:auto;}
+.lb-cad-kicker{font-family:'Open Sans',sans-serif;text-transform:uppercase;letter-spacing:.22em;font-size:12px;font-weight:700;color:#c47a5b;margin:0 0 10px;}
+.lb-cad-title{font-family:'Playfair Display',Georgia,serif;color:#2b3a26;font-weight:600;font-size:clamp(26px,3vw,34px);line-height:1.15;margin:0 0 12px;}
+.lb-cad-desc{font-size:17px;line-height:1.6;margin:0 0 20px;white-space:pre-line;color:#3d4a37;}
+.lb-cad-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:14px;}
+.lb-cad-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#c47a5b;color:#fff !important;font-weight:700;font-size:15px;padding:14px 22px;border-radius:999px;text-decoration:none;white-space:nowrap;font-family:'Open Sans',sans-serif;transition:transform .18s cubic-bezier(.22,.61,.36,1),background .2s;}
+.lb-cad-btn:hover{background:#b0684b;transform:translateY(-2px);}
+.lb-cad-btn:active{transform:translateY(0) scale(.98);}
+.lb-cad-btn .ic-tel,.lb-cad-btn.is-tel .ic-pin{display:none;}
+.lb-cad-btn.is-tel .ic-tel{display:block;}
+.lb-cad-num{font-family:'Playfair Display',Georgia,serif;font-size:19px;font-weight:600;color:#2b3a26;white-space:nowrap;}
+.lb-cad-link{align-self:flex-start;background:none;border:none;padding:6px 2px;font:inherit;font-size:14px;color:#5f7d5c;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.lb-cad-round:focus-visible,.lb-cad-btn:focus-visible,.lb-cad-link:focus-visible{outline:3px solid #7a9b76;outline-offset:3px;}
+@media(max-width:760px){
+  .lb-cad{padding:14px;}
+  .lb-cad-box{grid-template-columns:1fr;max-height:calc(100dvh - 28px);overflow:auto;border-radius:22px;}
+  .lb-cad-media{min-height:0;aspect-ratio:16/9;}
+  .lb-cad-text{padding:24px 22px 22px;overflow:visible;}
+  .lb-cad-desc{font-size:16px;margin-bottom:18px;}
+  .lb-cad-btn{width:100%;}
+  .lb-cad-num{width:100%;text-align:center;}
+  .lb-cad-link{align-self:center;}
+}
+@media(max-width:380px){
+  .lb-cad-text{padding:22px 18px 20px;}
+  .lb-cad-btn{padding:14px 14px;font-size:14px;gap:8px;}
+}
+@media(prefers-reduced-motion:reduce){.lb-cad-back,.lb-cad-box{transition:none !important;}}
 body{margin:0;}
 image-slot{display:block;background:linear-gradient(155deg,#a9c2a3,#5f7d5c);color:#fff;}
 a{color:inherit;text-decoration:none;}
@@ -967,6 +1016,38 @@ image-slot{touch-action:auto;}
 </div>
 
 <!-- ===================== PRISE DE RENDEZ-VOUS ===================== -->
+<!-- ===================== FENÊTRE D'ANNONCE À L'OUVERTURE (cartes cadeaux de Noël) =====================
+     S'ouvre par-dessus le site peu après l'arrivée. Contenu par défaut ci-dessous ; réglable dans l'admin
+     (section « Fenêtre à l'ouverture » -> C.encart). Ne s'affiche plus après data-until (AAAA-MM-JJ) ou si l'admin
+     la désactive. Une fois fermée, elle ne revient pas pendant 7 jours, sauf si son texte change (voir lbCadeaux).
+     Vidéo OU photo : sans vidéo, la photo (poster) est affichée seule. Le bouton son n'apparaît que si l'admin l'autorise. -->
+<div id="lb-cad" class="lb-cad" data-until="2027-01-06" role="dialog" aria-modal="true" aria-labelledby="lbe-cad-title" hidden>
+  <div class="lb-cad-back" data-cadclose></div>
+  <div class="lb-cad-box">
+    <div class="lb-cad-media">
+      <video id="lbe-cad-video" muted loop playsinline preload="none" poster="img/noel-cartes-cadeaux.jpg" data-src="img/noel-cartes-cadeaux.mp4" aria-label="Vidéo : préparation d’une carte cadeau Laëti'Bienfaits"></video>
+      <img id="lbe-cad-img" alt="" decoding="async" hidden>
+      <button type="button" id="lbe-cad-sound" class="lb-cad-round lb-cad-sound" aria-pressed="false" aria-label="Activer le son de la vidéo" hidden>
+        <svg class="ic-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="m22 9-6 6"></path><path d="m16 9 6 6"></path></svg>
+        <svg class="ic-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></svg>
+      </button>
+    </div>
+    <div class="lb-cad-text">
+      <p id="lbe-cad-kicker" class="lb-cad-kicker">Noël 2026</p>
+      <h2 id="lbe-cad-title" class="lb-cad-title">Les cartes cadeaux sont arrivées</h2>
+      <p id="lbe-cad-desc" class="lb-cad-desc">Offrez un moment de bien-être : toutes mes prestations peuvent être converties en carte cadeau.
+Envoi par e-mail ou remise en main propre.
+Règlement par chèque, espèces ou virement.</p>
+      <div id="lbe-cad-cta" class="lb-cad-cta">
+        <a id="lbe-cad-btn" href="#contact" class="lb-cad-btn"><svg class="ic-tel" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><svg class="ic-pin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span id="lbe-cad-btnlabel">Commander par téléphone</span></a>
+        <span id="lbe-cad-num" class="lb-cad-num"></span>
+      </div>
+      <button type="button" class="lb-cad-link" data-cadclose>Continuer vers le site</button>
+    </div>
+    <button type="button" class="lb-cad-round lb-cad-close" data-cadclose aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+  </div>
+</div>
+
 <div class="lb-rdv" id="lb-rdv" role="dialog" aria-modal="true" aria-label="Prise de rendez-vous">
   <div class="lb-rdv-bg" data-rdvclose></div>
   <div class="lb-rdv-box">
@@ -1373,7 +1454,9 @@ function lbMain(){
 }
 
 /* ===================== BRANCHEMENT CONSOLE ADMIN ===================== */
-var LB_API = 'https://laeti-admin.lamidetlm.com';
+// En local (localhost) : backend local sur le port 3998 (ajouter ?api=prod pour lire le contenu en ligne).
+var LB_API = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !/[?&]api=prod\b/.test(location.search))
+  ? 'http://localhost:3998' : 'https://laeti-admin.lamidetlm.com';
 function lbImg(u){ return (u && u.indexOf('/uploads/') === 0) ? (LB_API + u) : (u || ''); }
 function lbEsc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 
@@ -1499,6 +1582,121 @@ function lbHydrate(C){
     var sync = function(){ var h = b.offsetHeight; var hdr = document.querySelector('header'); if (hdr) hdr.style.top = h + 'px'; if (hero) hero.style.marginTop = h + 'px'; };
     sync(); window.addEventListener('resize', sync);
   }
+}
+
+/* ===================== FENÊTRE D'ANNONCE À L'OUVERTURE (cartes cadeaux) =====================
+   C.encart = { enabled, until, kicker, title, text, buttonLabel, video, poster, sound }.
+   Ne s'ouvre qu'une fois la réponse de l'admin reçue (si l'admin ne répond pas, rien ne s'affiche : elle a peut-être
+   été désactivée). Champ absent = contenu par défaut de #lb-cad ; champ vide = élément retiré (ex. video:'' -> photo seule).
+   Une fois fermée, elle ne revient pas pendant LB_CAD_PAUSE_JOURS jours, sauf si son texte change. */
+var LB_CAD_PAUSE_JOURS = 7, LB_CAD_CLE = 'lb-cad-fermee';
+function lbCadSig(s){ var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); }
+function lbCadeaux(C){
+  if (!C || typeof C !== 'object') return;
+  var root = document.getElementById('lb-cad'); if (!root || root.__wired) return; root.__wired = true;
+  var E = (C && C.encart && typeof C.encart === 'object') ? C.encart : {};
+  var until = E.until != null ? String(E.until).trim() : (root.getAttribute('data-until') || '');
+  var d = new Date();
+  var today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  function drop(){ if (root.parentNode) root.parentNode.removeChild(root); }
+  if (E.enabled === false || (/^\d{4}-\d{2}-\d{2}$/.test(until) && today > until)){ drop(); return; }
+
+  function $(id){ return document.getElementById(id); }
+  function set(id, v){ var el = $(id); if (!el || v == null) return; v = String(v); el.textContent = v; el.style.display = v.trim() ? '' : 'none'; }
+  set('lbe-cad-kicker', E.kicker); set('lbe-cad-title', E.title); set('lbe-cad-desc', E.text);
+  var btn = $('lbe-cad-btn'), lab = $('lbe-cad-btnlabel'), num = $('lbe-cad-num');
+  var label = E.buttonLabel != null ? String(E.buttonLabel).trim() : (lab ? lab.textContent.trim() : '');
+  if (!label && btn) btn.style.display = 'none';
+
+  // Même numéro que la fiche Contact (déjà mis à jour par lbHydrate)
+  var ph = document.querySelector('a[data-lb="phone"]');
+  var tel = (ph && /^tel:/.test(ph.getAttribute('href') || '')) ? ph.getAttribute('href') : '';
+  if (num){ num.textContent = ph ? ph.textContent.trim() : ''; num.style.display = num.textContent ? '' : 'none'; }
+
+  // Déjà fermée récemment avec le même texte : on ne la remontre pas.
+  var sig = lbCadSig([$('lbe-cad-kicker').textContent, $('lbe-cad-title').textContent, $('lbe-cad-desc').textContent, until].join('|'));
+  try {
+    var s = JSON.parse(localStorage.getItem(LB_CAD_CLE) || 'null');
+    if (s && s.sig === sig && Date.now() - s.t < LB_CAD_PAUSE_JOURS * 864e5){ drop(); return; }
+  } catch(e){}
+  function remember(){ try { localStorage.setItem(LB_CAD_CLE, JSON.stringify({ sig: sig, t: Date.now() })); } catch(e){} }
+
+  // Média : vidéo (muette, en boucle, chargée à l'ouverture) ou, sans vidéo, photo seule. Son seulement si l'admin l'autorise.
+  var v = $('lbe-cad-video'), img = $('lbe-cad-img'), snd = $('lbe-cad-sound'), box = root.querySelector('.lb-cad-box');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var src = E.video != null ? String(E.video).trim() : (v.getAttribute('data-src') || '');
+  var photo = E.poster != null ? String(E.poster).trim() : (v.getAttribute('poster') || '');
+  if (src) src = lbImg(src); if (photo) photo = lbImg(photo);
+  var allowSound = E.sound === true && !!src, loaded = false;
+  if (src){ if (photo) v.setAttribute('poster', photo); else v.removeAttribute('poster'); }
+  else { v.hidden = true; v.removeAttribute('poster'); if (!photo) box.classList.add('no-media'); }
+  if (snd) snd.hidden = !allowSound || reduce;
+  v.addEventListener('volumechange', function(){ if (!allowSound && !v.muted) v.muted = true; });
+  function load(){
+    if (loaded) return; loaded = true;
+    if (src) v.src = src; else if (photo && img){ img.src = photo; img.hidden = false; }
+  }
+  function play(){
+    load(); if (!src) return;
+    if (reduce){ v.controls = true; return; }
+    var p = v.play(); if (p && p.catch) p.catch(function(){});
+  }
+  if (snd && allowSound) snd.addEventListener('click', function(){
+    v.muted = !v.muted; if (!v.muted) play();
+    snd.classList.toggle('on', !v.muted);
+    snd.setAttribute('aria-pressed', String(!v.muted));
+    snd.setAttribute('aria-label', v.muted ? 'Activer le son de la vidéo' : 'Couper le son de la vidéo');
+  });
+
+  // Bouton : appel direct sur téléphone ; sur ordinateur, « Voir les coordonnées » descend jusqu'au Contact.
+  function setupBtn(){
+    if (!btn || !label) return;
+    var touch = window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+    if (touch && tel){ btn.href = tel; btn.classList.add('is-tel'); lab.textContent = label; }
+    else { btn.href = '#contact'; btn.classList.remove('is-tel'); lab.textContent = 'Voir les coordonnées'; }
+  }
+  function goContact(){
+    var t = $('contact'); if (!t) return;
+    var nav = document.querySelector('header'), navH = nav ? nav.offsetHeight : 0;
+    window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - navH - 24, behavior: reduce ? 'auto' : 'smooth' });
+  }
+  if (btn) btn.addEventListener('click', function(e){
+    remember();
+    if (btn.classList.contains('is-tel')) return;
+    e.preventDefault(); close(); setTimeout(goContact, 60);
+  });
+
+  // Ouverture / fermeture : focus gardé dans la fenêtre, Échap, clic sur le fond, croix ou « Continuer vers le site »
+  var x = root.querySelector('.lb-cad-close'), prevFocus = null, prevOverflow = '', isOpen = false;
+  function onKey(e){
+    if (e.key === 'Escape'){ close(); return; }
+    if (e.key !== 'Tab') return;
+    var f = Array.prototype.filter.call(root.querySelectorAll('a[href],button:not([disabled]),video[controls]'), function(n){ return n.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+  function open(){
+    if (document.body.style.overflow === 'hidden') return; // une autre fenêtre (rendez-vous, galerie) est déjà ouverte
+    setupBtn();
+    prevFocus = document.activeElement; prevOverflow = document.body.style.overflow;
+    root.hidden = false; document.body.style.overflow = 'hidden'; isOpen = true;
+    void root.offsetWidth; root.classList.add('in');
+    try { x.focus({ preventScroll: true }); } catch(e){}
+    document.addEventListener('keydown', onKey);
+    play();
+  }
+  function close(){
+    if (!isOpen) return; isOpen = false; remember();
+    root.classList.remove('in'); root.classList.add('out');
+    document.body.style.overflow = prevOverflow; document.removeEventListener('keydown', onKey);
+    if (loaded && src) v.pause();
+    setTimeout(drop, 230);
+    if (prevFocus && prevFocus.focus) try { prevFocus.focus({ preventScroll: true }); } catch(e){}
+  }
+  root.addEventListener('click', function(e){ if (e.target.closest('[data-cadclose]')) close(); });
+  setTimeout(open, 700);
 }
 
 function lbRdvWidget(){
@@ -1642,12 +1840,12 @@ function lbRdvWidget(){
 
 (function(){
   var done = false;
-  function run(C){ if (done) return; done = true; window.__LBC = (C && typeof C === 'object') ? C : {}; try { lbHydrate(C); } catch(e){ console.warn('hydrate', e); } lbMain(); try { lbRdvWidget(); } catch(e){ console.warn('rdv', e); } }
+  function run(C){ if (done) return; done = true; window.__LBC = (C && typeof C === 'object') ? C : {}; try { lbHydrate(C); } catch(e){ console.warn('hydrate', e); } try { lbCadeaux(C); } catch(e){ console.warn('cadeaux', e); } lbMain(); try { lbRdvWidget(); } catch(e){ console.warn('rdv', e); } }
   var to = setTimeout(function(){ run(null); }, 1800);
   fetch(LB_API + '/api/content', { cache: 'no-store' })
     .then(function(r){ return r.ok ? r.json() : null; })
     .catch(function(){ return null; })
-    .then(function(C){ clearTimeout(to); run(C); });
+    .then(function(C){ clearTimeout(to); if (!done) return run(C); try { lbCadeaux(C); } catch(e){ console.warn('cadeaux', e); } });
 })();
 </script>
 </body>
